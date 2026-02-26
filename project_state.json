@@ -1,0 +1,322 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 9,
+  "summary": "Full-stack Accounts Management mobile application with two roles (User and Admin). User features include secure login, and four core modules: (1) Purchase Order with vendor, item, quantity, unit, total, description and auto-generated PO number; (2) Work Order with the same structure; (3) Bill/Voucher Uploading with admin approval/rejection and serial approval/rejection numbers; (4) Payment Order linked to approved bills via dropdown with auto-generated serial payment order numbers. Admin panel receives notifications for all submissions, can approve or reject each with serial numbers and rejection descriptions, and users are notified of outcomes.",
+  "architectural_notes": [
+    "Two roles: User and Admin, each with separate login and interface",
+    "All order types (PO, WO, Payment Order) generate serially numbered reports on submission",
+    "Bill/Voucher approval status gates Payment Order creation (only approved bills appear in dropdown)",
+    "Admin actions (approve/reject) trigger user notifications with approval/rejection serial numbers",
+    "Multiple business profiles per user: each profile stores a name, logo (Base64), and address; selectable when creating orders"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-build-a-mobile-first-login-screen-that-serves-both-user-and-admin-roles-include-username-and-password-fields-a-login-button-and-clear-error-messaging-for-invalid-credentials-on-successful-login-route-the-user-to-the-correct-dashboard-based-on-their-role",
+      "title": "Build a mobile-first login screen that serves both User and Admin roles. Include username and password fields, a login button, and clear error messaging for invalid credentials. On successful login, route the user to the correct dashboard based on their role.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-user-dashboard-with-a-bottom-tab-bar-containing-four-tabs-purchase-order-work-order-bill-voucher-and-payment-order-include-a-notifications-icon-badge-in-the-header-showing-unread-notification-count-include-a-logout-option",
+      "title": "Build the User Dashboard with a bottom tab bar containing four tabs: Purchase Order, Work Order, Bill & Voucher, and Payment Order. Include a notifications icon/badge in the header showing unread notification count. Include a logout option.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-purchase-order-tab-for-the-user-interface-include-a-form-with-fields-vendor-name-item-name-item-price-numeric-item-quantity-numeric-unit-of-measure-text-total-amount-auto-calculated-price-quantity-read-only-and-item-description-textarea-on-submission-call-the-backend-to-create-the-po-and-display-the-generated-po-number-in-a-success-modal-or-card-below-the-form-show-a-list-of-the-user-s-existing-pos-with-their-status-pending-approved-rejected-and-approval-rejection-number-where-applicable",
+      "title": "Build the Purchase Order tab for the User interface. Include a form with fields: Vendor Name, Item Name, Item Price (numeric), Item Quantity (numeric), Unit of Measure (text), Total Amount (auto-calculated = price × quantity, read-only), and Item Description (textarea). On submission, call the backend to create the PO and display the generated PO number in a success modal or card. Below the form, show a list of the user's existing POs with their status (Pending / Approved / Rejected) and approval/rejection number where applicable.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-work-order-tab-for-the-user-interface-with-identical-form-fields-and-behaviour-as-the-purchase-order-tab-req-9-but-operating-on-work-order-records-and-displaying-wo-numbers",
+      "title": "Build the Work Order tab for the User interface with identical form fields and behaviour as the Purchase Order tab (REQ-9), but operating on Work Order records and displaying WO numbers.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-bill-voucher-tab-for-the-user-interface-include-a-form-where-the-user-selects-type-bill-or-voucher-via-radio-select-enters-a-description-and-uploads-a-document-encoded-to-base64-for-backend-storage-after-submission-show-the-record-in-a-list-below-with-status-pending-approved-rejected-and-the-generated-approval-rejection-number-rejected-records-must-show-the-rejection-description",
+      "title": "Build the Bill & Voucher tab for the User interface. Include a form where the user selects type (Bill or Voucher via radio/select), enters a description, and uploads a document (encoded to Base64 for backend storage). After submission, show the record in a list below with status (Pending / Approved / Rejected) and the generated approval/rejection number. Rejected records must show the rejection description.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-payment-order-tab-for-the-user-interface-include-a-form-with-a-dropdown-listing-only-the-user-s-approved-bills-vouchers-displaying-their-approval-number-and-type-a-payment-amount-field-pre-populated-from-the-bill-voucher-if-available-and-a-description-field-after-submission-display-the-generated-payment-order-number-show-a-list-of-the-user-s-payment-orders-with-status-and-approval-rejection-numbers",
+      "title": "Build the Payment Order tab for the User interface. Include a form with a dropdown listing only the user's approved bills/vouchers (displaying their approval number and type), a payment amount field (pre-populated from the bill/voucher if available), and a description field. After submission, display the generated Payment Order number. Show a list of the user's payment orders with status and approval/rejection numbers.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-notifications-screen-for-the-user-it-should-be-accessible-from-the-notification-icon-in-the-header-display-a-list-of-notifications-in-reverse-chronological-order-each-showing-the-module-type-action-approved-rejected-reference-number-po-wo-pay-bill-number-and-timestamp-unread-notifications-are-visually-highlighted-tapping-a-notification-marks-it-as-read",
+      "title": "Build the Notifications screen for the User. It should be accessible from the notification icon in the header. Display a list of notifications in reverse-chronological order, each showing the module type, action (approved/rejected), reference number (PO/WO/PAY/BILL number), and timestamp. Unread notifications are visually highlighted. Tapping a notification marks it as read.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-admin-dashboard-after-login-show-a-summary-overview-with-counts-of-pending-items-across-all-four-modules-purchase-orders-work-orders-bills-vouchers-payment-orders-include-a-notification-badge-showing-total-unread-admin-notifications-provide-a-tab-or-navigation-menu-for-all-purchase-orders-all-work-orders-all-bills-vouchers-all-payment-orders-and-notifications",
+      "title": "Build the Admin Dashboard. After login, show a summary overview with counts of pending items across all four modules (Purchase Orders, Work Orders, Bills/Vouchers, Payment Orders). Include a notification badge showing total unread admin notifications. Provide a tab or navigation menu for: All Purchase Orders, All Work Orders, All Bills & Vouchers, All Payment Orders, and Notifications.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-admin-list-views-for-each-of-the-four-modules-purchase-orders-work-orders-bills-vouchers-payment-orders-each-list-item-shows-key-fields-current-status-submitting-username-and-submission-date-for-pending-items-provide-approve-and-reject-action-buttons-approve-generates-and-displays-the-serial-approval-number-reject-opens-a-modal-with-a-required-rejection-description-field-then-generates-and-displays-the-serial-rejection-number",
+      "title": "Build Admin list views for each of the four modules (Purchase Orders, Work Orders, Bills & Vouchers, Payment Orders). Each list item shows key fields, current status, submitting username, and submission date. For pending items, provide Approve and Reject action buttons. Approve generates and displays the serial approval number. Reject opens a modal with a required rejection description field, then generates and displays the serial rejection number.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-consistent-professional-mobile-first-visual-theme-throughout-the-app-use-a-clean-corporate-palette-with-deep-teal-as-the-primary-color-warm-off-white-backgrounds-and-strong-typographic-hierarchy-cards-forms-and-lists-should-use-rounded-corners-and-subtle-shadows-tab-bars-modals-and-action-buttons-should-follow-a-unified-design-language-status-indicators-pending-approved-rejected-should-use-distinct-color-chips-amber-green-red-respectively",
+      "title": "Apply a consistent, professional mobile-first visual theme throughout the app. Use a clean corporate palette with deep teal as the primary color, warm off-white backgrounds, and strong typographic hierarchy. Cards, forms, and lists should use rounded corners and subtle shadows. Tab bars, modals, and action buttons should follow a unified design language. Status indicators (Pending, Approved, Rejected) should use distinct color chips (amber, green, red respectively).",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-frontend-purchaseordertab-mutation-call-to-ensure-it-passes-all-form-field-values-in-the-exact-argument-types-and-structure-expected-by-the-backend-candid-interface-e-g-correct-wrapping-of-optional-fields-numeric-types-as-float-or-nat-as-required-surface-any-backend-error-message-text-in-the-toast-error-display-so-the-user-sees-a-meaningful-message-rather-than-a-generic-failure",
+      "title": "Fix the frontend `PurchaseOrderTab` mutation call to ensure it passes all form field values in the exact argument types and structure expected by the backend Candid interface (e.g. correct wrapping of optional fields, numeric types as Float or Nat as required). Surface any backend error message text in the toast/error display so the user sees a meaningful message rather than a generic failure.",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-the-same-frontend-argument-type-and-error-message-fixes-from-req-20-to-the-workordertab-mutation-call-ensuring-the-submission-payload-matches-the-backend-candid-interface-exactly-and-meaningful-error-messages-are-surfaced-on-failure",
+      "title": "Apply the same frontend argument-type and error-message fixes from REQ-20 to the `WorkOrderTab` mutation call, ensuring the submission payload matches the backend Candid interface exactly and meaningful error messages are surfaced on failure.",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-the-same-frontend-argument-type-and-error-message-fixes-from-req-20-to-the-billvouchertab-mutation-call-ensuring-the-base64-encoded-document-type-selection-and-description-are-passed-with-correct-types-matching-the-backend-candid-interface-and-that-meaningful-error-messages-are-shown-on-failure",
+      "title": "Apply the same frontend argument-type and error-message fixes from REQ-20 to the `BillVoucherTab` mutation call, ensuring the Base64-encoded document, type selection, and description are passed with correct types matching the backend Candid interface, and that meaningful error messages are shown on failure.",
+      "reqIds": [
+        "REQ-22"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-frontend-purchaseordertab-workordertab-and-billvouchertab-components-so-that-the-authenticated-actor-is-always-obtained-from-the-useactor-hook-and-is-confirmed-non-null-before-the-mutation-is-dispatched-if-the-actor-is-unavailable-e-g-user-not-fully-authenticated-show-a-clear-inline-error-message-session-unavailable-please-log-in-again-instead-of-allowing-the-call-to-proceed-with-an-invalid-principal-ensure-the-mutation-error-handler-extracts-and-displays-the-full-backend-error-string-including-any-rts-message-in-the-toast-notification",
+      "title": "Update the frontend `PurchaseOrderTab`, `WorkOrderTab`, and `BillVoucherTab` components so that the authenticated actor is always obtained from the `useActor` hook and is confirmed non-null before the mutation is dispatched. If the actor is unavailable (e.g. user not fully authenticated), show a clear inline error message ('Session unavailable – please log in again') instead of allowing the call to proceed with an invalid principal. Ensure the mutation error handler extracts and displays the full backend error string (including any RTS message) in the toast notification.",
+      "reqIds": [
+        "REQ-24"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-business-profiles-management-screen-in-the-user-area-accessible-from-the-user-dashboard-header-or-a-new-menu-entry-allow-users-to-create-view-edit-and-delete-business-profiles-each-profile-entry-shows-the-business-name-logo-image-and-address-the-create-edit-form-includes-business-name-text-logo-image-upload-encoded-to-base64-and-address-textarea-display-a-list-of-existing-profiles-as-cards-with-the-logo-thumbnail-name-and-address-include-edit-and-delete-action-buttons-on-each-card",
+      "title": "Build a Business Profiles management screen in the user area (accessible from the User Dashboard header or a new menu entry). Allow users to create, view, edit, and delete business profiles. Each profile entry shows the business name, logo image, and address. The create/edit form includes: Business Name (text), Logo (image upload encoded to Base64), and Address (textarea). Display a list of existing profiles as cards with the logo thumbnail, name, and address. Include Edit and Delete action buttons on each card.",
+      "reqIds": [
+        "REQ-26"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-in-the-purchase-order-tab-s-list-of-existing-orders-my-purchase-orders-add-the-item-description-field-to-each-list-item-so-users-can-see-the-description-for-every-submitted-order-the-description-should-be-displayed-below-the-other-item-fields-in-a-visually-distinct-but-compact-style-e-g-smaller-text-or-muted-color-consistent-with-the-existing-card-layout",
+      "title": "In the Purchase Order tab's list of existing orders ('My Purchase Orders'), add the Item Description field to each list item so users can see the description for every submitted order. The description should be displayed below the other item fields in a visually distinct but compact style (e.g., smaller text or muted color), consistent with the existing card layout.",
+      "reqIds": [
+        "REQ-27"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-in-the-work-order-tab-s-list-of-existing-orders-my-work-orders-add-the-item-description-field-to-each-list-item-so-users-can-see-the-description-for-every-submitted-work-order-apply-the-same-compact-visually-distinct-display-style-used-in-req-27-for-purchase-orders",
+      "title": "In the Work Order tab's list of existing orders ('My Work Orders'), add the Item Description field to each list item so users can see the description for every submitted work order. Apply the same compact, visually distinct display style used in REQ-27 for Purchase Orders.",
+      "reqIds": [
+        "REQ-28"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-in-the-admin-bill-vouchers-list-page-adminbillvoucherspage-make-the-uploaded-document-visible-and-openable-for-each-bill-voucher-entry-for-each-record-that-has-a-stored-base64-encoded-document-display-a-view-attachment-button-or-link-clicking-it-should-open-the-document-in-a-new-browser-tab-by-constructing-a-data-url-from-the-base64-content-using-the-appropriate-mime-type-if-no-document-is-attached-the-button-should-be-hidden-or-shown-as-disabled",
+      "title": "In the Admin Bill & Vouchers list page (AdminBillVouchersPage), make the uploaded document visible and openable for each bill/voucher entry. For each record that has a stored Base64-encoded document, display a 'View Attachment' button or link. Clicking it should open the document in a new browser tab by constructing a data URL from the Base64 content (using the appropriate MIME type). If no document is attached, the button should be hidden or shown as disabled.",
+      "reqIds": [
+        "REQ-29"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-in-the-user-s-bill-voucher-tab-my-bill-vouchers-list-make-each-user-s-own-uploaded-document-visible-and-openable-for-each-record-that-has-a-stored-base64-encoded-document-display-a-view-attachment-button-or-link-clicking-it-should-open-the-document-in-a-new-browser-tab-by-constructing-a-data-url-from-the-base64-content-if-no-document-is-attached-the-button-should-be-hidden-or-shown-as-disabled",
+      "title": "In the user's Bill & Voucher tab ('My Bill & Vouchers' list), make each user's own uploaded document visible and openable. For each record that has a stored Base64-encoded document, display a 'View Attachment' button or link. Clicking it should open the document in a new browser tab by constructing a data URL from the Base64 content. If no document is attached, the button should be hidden or shown as disabled.",
+      "reqIds": [
+        "REQ-30"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "User authentication with username/password login for both User and Admin roles",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Purchase Order module: vendor name, item name, price, quantity, unit of measure, total amount, item description, auto-generated PO number, and PDF/report generation",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Work Order module: same fields and structure as Purchase Order with auto-generated WO number and report",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Bill/Voucher Uploading module: users upload bills/vouchers, admin approves or rejects with serially generated approval/rejection numbers",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Payment Order module: create payment orders linked to approved bills/vouchers via dropdown, auto-generated serial payment order numbers",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Admin panel: receive notifications for all submitted orders/bills, approve or reject with serial numbers, add rejection descriptions, and notify users of outcomes",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Implement a backend authentication system with username/password login supporting two roles: 'user' and 'admin'. Store credentials (hashed passwords), user profiles, and roles in stable backend state. Expose login, logout, and session-check functions. Seed at least one default admin account on first deploy.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Implement a Purchase Order module in the backend. Each Purchase Order record must store: vendor name, item name, item price, item quantity, unit of measure, total amount (auto-calculated), item description, submitting user ID, submission timestamp, status (pending/approved/rejected), approval/rejection number (serial), and rejection description. Expose functions to create a PO (returns an auto-incremented PO number, e.g. PO-0001), list POs by user, list all POs for admin, and approve/reject a PO with serial approval or rejection number.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Implement a Work Order module in the backend with identical fields and behaviour as the Purchase Order module (REQ-2), but using a separate record type and separate auto-incrementing serial numbers prefixed 'WO-' for work order numbers, and the same approval/rejection serial number scheme.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Implement a Bill/Voucher Uploading module in the backend. Users submit a bill or voucher record containing: type (bill or voucher), a text-based reference or description, submitting user ID, timestamp, status (pending/approved/rejected), and serial approval number (BILL-APPR-0001) or rejection number (BILL-REJ-0001) with rejection description. Because file uploads are not supported natively, store the bill/voucher as a Base64-encoded text blob (document content) alongside metadata. Expose functions to submit a bill/voucher, list by user, list all for admin, and approve/reject.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Implement a Payment Order module in the backend. A payment order is created by a user and must reference an approved bill or voucher (selected by the user). Store: selected bill/voucher ID, payment amount, description, submitting user ID, timestamp, status (pending/approved/rejected), and auto-incremented serial Payment Order number (PAY-0001). Expose functions to create a payment order (only allowed if referenced bill/voucher is in 'approved' status), list by user, list all for admin, and approve/reject with serial numbers and rejection description.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Implement a notification system in the backend. Whenever a user submits a Purchase Order, Work Order, Bill/Voucher, or Payment Order, create a notification record for the admin. Whenever an admin approves or rejects any record, create a notification record for the submitting user. Expose functions to fetch unread notifications for the current principal, and mark notifications as read.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Investigate and fix the backend `createPurchaseOrder` function so that it correctly accepts all required fields (vendorName, itemName, itemPrice, itemQuantity, unitOfMeasure, totalAmount, itemDescription) from an authenticated caller and persists the record without returning an error. Ensure the function validates the caller's session/principal and returns a successful PO number (e.g. PO-0001) on valid input.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Investigate and fix the backend `createWorkOrder` function with the same corrections as REQ-17 — ensuring all fields are accepted, the caller's identity is validated, and a successful WO number (e.g. WO-0001) is returned on valid input without error.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Investigate and fix the backend `createBillVoucher` function so that it accepts the type (bill/voucher), description, and Base64-encoded document content from an authenticated caller and persists the record, returning a success result without error.",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-16",
+      "summary": "Fix the backend `createWorkOrder` (and by the same root cause, `createPurchaseOrder` and `createBillVoucher`) functions so they no longer throw 'RTS error: blob_of_principal: invalid principal'. Investigate how the caller's principal is obtained and serialised inside the actor — ensure the authenticated principal is resolved correctly at call time using `msg.caller` rather than any cached or incorrectly typed principal value. The fix must allow all three create functions to complete successfully and return their generated serial numbers when called by a logged-in user.",
+      "reqIds": [
+        "REQ-23"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-17",
+      "summary": "Allow users to create multiple business profiles (profile name / business name) each with a logo and address. These profiles can be selected when creating orders.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-18",
+      "summary": "Add item description field/display in the 'My Purchase Orders' and 'My Work Orders' list views so users can see the description for each submitted order.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-19",
+      "summary": "Make attached Bill & Voucher files visible and openable in the Admin interface so admins can view uploaded documents before approving or rejecting.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-20",
+      "summary": "Make attached Bill & Voucher files visible and openable from the user's 'My Bill & Vouchers' menu so users can view their own uploaded documents.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-21",
+      "summary": "Add a Business Profiles module to the backend. Each profile record must store: profile/business name, logo (Base64-encoded image), and address (text). Profiles are owned by the submitting user principal. Expose functions to: create a profile, update a profile, delete a profile, and list all profiles for the current user. A user may have multiple profiles.",
+      "reqIds": [
+        "REQ-25"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Accounts Management App",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

@@ -1,0 +1,117 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Business Profiles, Item Description Display, and Bill/Voucher File Viewer",
+  "requirements": [
+    {
+      "id": "REQ-26",
+      "summary": "Build Business Profiles management screen with create, edit, delete, and list capabilities for user profiles including name, logo (Base64), and address",
+      "acceptanceCriteria": [
+        "User can navigate to a Business Profiles screen from the User Dashboard",
+        "Form includes Business Name, Logo upload (image file encoded to Base64), and Address fields",
+        "Existing profiles are listed as cards showing logo thumbnail, name, and address",
+        "Each card has Edit and Delete buttons that function correctly",
+        "Submitting the create form calls the backend and refreshes the list on success",
+        "Deleting a profile shows a confirmation prompt before calling the backend",
+        "Logo images render correctly from stored Base64 data"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Add React Query hooks for business profile operations: useGetCallerBusinessProfiles to fetch profiles for the current user, useCreateBusinessProfile mutation for creating new profiles, useUpdateBusinessProfile mutation for editing existing profiles, and useDeleteBusinessProfile mutation for removing profiles. Each mutation should invalidate the profiles query cache on success."
+        },
+        {
+          "path": "frontend/src/pages/user/BusinessProfilesTab.tsx",
+          "operation": "create",
+          "description": "Create a new tab component for managing business profiles. Include a form with Business Name (text input), Logo (file upload with Base64 encoding), and Address (textarea). Display existing profiles as cards with logo thumbnail (rendered from Base64 data URL), name, and address. Each card has Edit and Delete action buttons. The Delete button triggers a confirmation dialog. The form toggles between create and edit modes. Use the query hooks from useQueries.ts and show loading/error states appropriately."
+        },
+        {
+          "path": "frontend/src/pages/UserDashboard.tsx",
+          "operation": "modify",
+          "description": "Add navigation support for the Business Profiles tab by updating the dashboard to include a route or menu entry that allows users to access the BusinessProfilesTab component. Ensure the new tab is accessible from the user dashboard header or navigation menu."
+        },
+        {
+          "path": "frontend/src/components/BottomTabBar.tsx",
+          "operation": "modify",
+          "description": "Add a fifth tab for Business Profiles to the bottom navigation bar. Include an appropriate icon (e.g., Building2 from lucide-react) and label. Update the active route highlighting to support the new /user/profiles route."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register a new route for the Business Profiles tab at '/user/profiles' nested under the user dashboard route. Import and render the BusinessProfilesTab component at this route."
+        }
+      ]
+    },
+    {
+      "id": "REQ-27",
+      "summary": "Display Item Description field in the Purchase Order list ('My Purchase Orders') with visually distinct styling",
+      "acceptanceCriteria": [
+        "Each PO card in the user's list displays the Item Description value",
+        "The description is visually distinguishable from primary fields (e.g., smaller or muted text)",
+        "If item description is empty or absent, no empty label or placeholder is shown",
+        "Layout remains consistent with the existing card design and mobile-first approach"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/user/PurchaseOrderTab.tsx",
+          "operation": "modify",
+          "description": "Add the Item Description field to each purchase order card in the existing orders list. Display the description below other item fields using a smaller font size and muted text color (e.g., text-sm text-muted-foreground). Only render the description field if the description value is non-empty. Maintain the existing card layout and ensure mobile responsiveness."
+        }
+      ]
+    },
+    {
+      "id": "REQ-28",
+      "summary": "Display Item Description field in the Work Order list ('My Work Orders') with visually distinct styling",
+      "acceptanceCriteria": [
+        "Each WO card in the user's list displays the Item Description value",
+        "The description is visually distinguishable from primary fields",
+        "If item description is empty or absent, no empty label or placeholder is shown",
+        "Layout remains consistent with the existing card design"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/user/WorkOrderTab.tsx",
+          "operation": "modify",
+          "description": "Add the Item Description field to each work order card in the existing orders list. Display the description below other item fields using a smaller font size and muted text color (e.g., text-sm text-muted-foreground). Only render the description field if the description value is non-empty. Maintain consistency with the purchase order card styling."
+        }
+      ]
+    },
+    {
+      "id": "REQ-29",
+      "summary": "Make uploaded bill/voucher documents visible and openable in the Admin Bill & Vouchers list page by adding a 'View Attachment' button that opens Base64-encoded documents in a new tab",
+      "acceptanceCriteria": [
+        "Each bill/voucher card in the admin list shows a 'View Attachment' button when a document is stored",
+        "Clicking 'View Attachment' opens the document in a new browser tab via a data URL",
+        "Common MIME types (PDF, PNG, JPG) are handled correctly based on file content or stored metadata",
+        "If no document is attached, the button is not shown or is clearly disabled",
+        "The admin can view the document before deciding to approve or reject"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/admin/AdminBillVouchersPage.tsx",
+          "operation": "modify",
+          "description": "Add a 'View Attachment' button or link to each bill/voucher card that has a stored Base64-encoded document in the 'content' field. When clicked, construct a data URL from the Base64 content (e.g., data:application/pdf;base64,<content>) and open it in a new browser tab using window.open. Determine the MIME type based on the file content or metadata (default to application/pdf for bills/vouchers). Hide the button if the content field is empty or null. Position the button near other action buttons for easy access."
+        }
+      ]
+    },
+    {
+      "id": "REQ-30",
+      "summary": "Make uploaded bill/voucher documents visible and openable in the user's Bill & Voucher list ('My Bill & Vouchers') by adding a 'View Attachment' button",
+      "acceptanceCriteria": [
+        "Each bill/voucher card in the user's list shows a 'View Attachment' button when a document is stored",
+        "Clicking 'View Attachment' opens the document in a new browser tab via a data URL",
+        "Common MIME types (PDF, PNG, JPG) are handled correctly",
+        "If no document is attached, the button is not shown or is clearly disabled",
+        "Only the user's own documents are accessible in this view"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/user/BillVoucherTab.tsx",
+          "operation": "modify",
+          "description": "Add a 'View Attachment' button or link to each bill/voucher card in the user's existing bills/vouchers list. When clicked, construct a data URL from the Base64 content stored in the 'content' field (e.g., data:application/pdf;base64,<content>) and open it in a new browser tab using window.open. Determine the MIME type based on file content or metadata. Hide the button if the content field is empty or null. Ensure consistency with the admin page implementation from REQ-29."
+        }
+      ]
+    }
+  ]
+}

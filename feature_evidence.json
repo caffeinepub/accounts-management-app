@@ -1,0 +1,104 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-build-a-business-profiles-management-screen-in-the-user-area-accessible-from-the-user-dashboard-header-or-a-new-menu-entry-allow-users-to-create-view-edit-and-delete-business-profiles-each-profile-entry-shows-the-business-name-logo-image-and-address-the-create-edit-form-includes-business-name-text-logo-image-upload-encoded-to-base64-and-address-textarea-display-a-list-of-existing-profiles-as-cards-with-the-logo-thumbnail-name-and-address-include-edit-and-delete-action-buttons-on-each-card",
+      "featureTitle": "Build a Business Profiles management screen in the user area (accessible from the User Dashboard header or a new menu entry). Allow users to create, view, edit, and delete business profiles. Each profile entry shows the business name, logo image, and address. The create/edit form includes: Business Name (text), Logo (image upload encoded to Base64), and Address (textarea). Display a list of existing profiles as cards with the logo thumbnail, name, and address. Include Edit and Delete action buttons on each card.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/BottomTabBar.tsx",
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/pages/UserDashboard.tsx",
+        "frontend/src/pages/user/BusinessProfilesTab.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-26"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-in-the-purchase-order-tab-s-list-of-existing-orders-my-purchase-orders-add-the-item-description-field-to-each-list-item-so-users-can-see-the-description-for-every-submitted-order-the-description-should-be-displayed-below-the-other-item-fields-in-a-visually-distinct-but-compact-style-e-g-smaller-text-or-muted-color-consistent-with-the-existing-card-layout",
+      "featureTitle": "In the Purchase Order tab's list of existing orders ('My Purchase Orders'), add the Item Description field to each list item so users can see the description for every submitted order. The description should be displayed below the other item fields in a visually distinct but compact style (e.g., smaller text or muted color), consistent with the existing card layout.",
+      "files": [
+        "frontend/src/pages/user/PurchaseOrderTab.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-27"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-in-the-work-order-tab-s-list-of-existing-orders-my-work-orders-add-the-item-description-field-to-each-list-item-so-users-can-see-the-description-for-every-submitted-work-order-apply-the-same-compact-visually-distinct-display-style-used-in-req-27-for-purchase-orders",
+      "featureTitle": "In the Work Order tab's list of existing orders ('My Work Orders'), add the Item Description field to each list item so users can see the description for every submitted work order. Apply the same compact, visually distinct display style used in REQ-27 for Purchase Orders.",
+      "files": [
+        "frontend/src/pages/user/WorkOrderTab.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-28"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-in-the-admin-bill-vouchers-list-page-adminbillvoucherspage-make-the-uploaded-document-visible-and-openable-for-each-bill-voucher-entry-for-each-record-that-has-a-stored-base64-encoded-document-display-a-view-attachment-button-or-link-clicking-it-should-open-the-document-in-a-new-browser-tab-by-constructing-a-data-url-from-the-base64-content-using-the-appropriate-mime-type-if-no-document-is-attached-the-button-should-be-hidden-or-shown-as-disabled",
+      "featureTitle": "In the Admin Bill & Vouchers list page (AdminBillVouchersPage), make the uploaded document visible and openable for each bill/voucher entry. For each record that has a stored Base64-encoded document, display a 'View Attachment' button or link. Clicking it should open the document in a new browser tab by constructing a data URL from the Base64 content (using the appropriate MIME type). If no document is attached, the button should be hidden or shown as disabled.",
+      "files": [
+        "frontend/src/pages/admin/AdminBillVouchersPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-29"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-in-the-user-s-bill-voucher-tab-my-bill-vouchers-list-make-each-user-s-own-uploaded-document-visible-and-openable-for-each-record-that-has-a-stored-base64-encoded-document-display-a-view-attachment-button-or-link-clicking-it-should-open-the-document-in-a-new-browser-tab-by-constructing-a-data-url-from-the-base64-content-if-no-document-is-attached-the-button-should-be-hidden-or-shown-as-disabled",
+      "featureTitle": "In the user's Bill & Voucher tab ('My Bill & Vouchers' list), make each user's own uploaded document visible and openable. For each record that has a stored Base64-encoded document, display a 'View Attachment' button or link. Clicking it should open the document in a new browser tab by constructing a data URL from the Base64 content. If no document is attached, the button should be hidden or shown as disabled.",
+      "files": [
+        "frontend/src/pages/user/BillVoucherTab.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-30"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

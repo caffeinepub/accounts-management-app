@@ -1,0 +1,14 @@
+{
+  "frontend/src/pages/admin/AdminWorkOrdersPage.tsx": "Admin page for managing all work orders, with approve/reject actions, status display, and a rejection modal requiring a description before confirming.",
+  "frontend/src/pages/admin/AdminBillVouchersPage.tsx": "Admin page for reviewing all submitted bills and vouchers; now includes a \"View Attachment\" button on each card with stored content, opening the document in a new tab, plus approve/reject actions with a rejection reason dialog.",
+  "frontend/src/pages/admin/AdminPaymentOrdersPage.tsx": "Admin page for managing all payment orders, displaying bill/voucher reference and amount, with approve/reject actions and a rejection modal.",
+  "frontend/src/pages/admin/AdminNotificationsPage.tsx": "Admin notifications page showing all system notifications in reverse-chronological order, with mark-as-read and mark-all-read functionality, styled distinctly for the admin interface.",
+  "frontend/src/pages/user/PurchaseOrderTab.tsx": "Purchase Order form and list tab; now displays the Item Description field on each order card in muted italic text, only when non-empty, alongside existing order details.",
+  "frontend/src/pages/user/WorkOrderTab.tsx": "Work Order form and list tab; now displays the Item Description field on each order card in muted italic text, only when non-empty, consistent with the PurchaseOrderTab styling.",
+  "frontend/src/pages/user/BillVoucherTab.tsx": "Bill/Voucher submission form and list tab; now includes a \"View Attachment\" button on each card that has stored content, opening the document in a new browser tab via a constructed data URL.",
+  "frontend/src/hooks/useQueries.ts": "All React Query hooks for backend interaction; restores `useGetCallerUserRole`, `useGetUserBillVouchers`, `useGetUserPaymentOrders` and adds compatibility aliases, plus all new business profile hooks (create, update, delete, list).",
+  "frontend/src/pages/user/BusinessProfilesTab.tsx": "New tab component for managing multiple business profiles with create/edit/delete functionality, logo upload (Base64), address field, card list with thumbnails, and a confirmation dialog for deletion.",
+  "frontend/src/App.tsx": "Main application router using the original `/user-dashboard` and `/admin-dashboard` path prefixes; adds the new `/user-dashboard/profiles` route for BusinessProfilesTab and removes the non-existent ProfileSetupModal import.",
+  "frontend/src/components/BottomTabBar.tsx": "Bottom navigation bar for the user dashboard with five tabs (Purchase, Work, Bills, Payment, Profiles) using the correct `/user-dashboard/` path prefix.",
+  "frontend/src/pages/UserDashboard.tsx": "User dashboard shell with header, bottom tab bar, and outlet; updated `getTitle()` to return \"Business Profiles\" when the profiles route is active."
+}

@@ -1,0 +1,110 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-25T12:11:42.340Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 6,
+    "implemented": 5,
+    "items": [
+      {
+        "id": "REQ-25",
+        "summary": "Add a Business Profiles module to the backend. Each profile record must store: profile/business name, logo (Base64-encoded image), and address (text). Profiles are owned by the submitting user principal. Expose functions to: create a profile, update a profile, delete a profile, and list all profiles for the current user. A user may have multiple profiles.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-26",
+        "summary": "Build a Business Profiles management screen in the user area (accessible from the User Dashboard header or a new menu entry). Allow users to create, view, edit, and delete business profiles. Each profile entry shows the business name, logo image, and address. The create/edit form includes: Business Name (text), Logo (image upload encoded to Base64), and Address (textarea). Display a list of existing profiles as cards with the logo thumbnail, name, and address. Include Edit and Delete action buttons on each card.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useQueries.ts",
+          "frontend/src/pages/user/BusinessProfilesTab.tsx",
+          "frontend/src/pages/UserDashboard.tsx",
+          "frontend/src/components/BottomTabBar.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useQueries.ts",
+          "frontend/src/pages/user/BusinessProfilesTab.tsx",
+          "frontend/src/pages/UserDashboard.tsx",
+          "frontend/src/components/BottomTabBar.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-27",
+        "summary": "In the Purchase Order tab's list of existing orders ('My Purchase Orders'), add the Item Description field to each list item so users can see the description for every submitted order. The description should be displayed below the other item fields in a visually distinct but compact style (e.g., smaller text or muted color), consistent with the existing card layout.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/user/PurchaseOrderTab.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/user/PurchaseOrderTab.tsx"
+        ]
+      },
+      {
+        "id": "REQ-28",
+        "summary": "In the Work Order tab's list of existing orders ('My Work Orders'), add the Item Description field to each list item so users can see the description for every submitted work order. Apply the same compact, visually distinct display style used in REQ-27 for Purchase Orders.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/user/WorkOrderTab.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/user/WorkOrderTab.tsx"
+        ]
+      },
+      {
+        "id": "REQ-29",
+        "summary": "In the Admin Bill & Vouchers list page (AdminBillVouchersPage), make the uploaded document visible and openable for each bill/voucher entry. For each record that has a stored Base64-encoded document, display a 'View Attachment' button or link. Clicking it should open the document in a new browser tab by constructing a data URL from the Base64 content (using the appropriate MIME type). If no document is attached, the button should be hidden or shown as disabled.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/admin/AdminBillVouchersPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/admin/AdminBillVouchersPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-30",
+        "summary": "In the user's Bill & Voucher tab ('My Bill & Vouchers' list), make each user's own uploaded document visible and openable. For each record that has a stored Base64-encoded document, display a 'View Attachment' button or link. Clicking it should open the document in a new browser tab by constructing a data URL from the Base64 content. If no document is attached, the button should be hidden or shown as disabled.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/user/BillVoucherTab.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/user/BillVoucherTab.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/BottomTabBar.tsx",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/pages/UserDashboard.tsx",
+    "frontend/src/pages/admin/AdminBillVouchersPage.tsx",
+    "frontend/src/pages/user/BillVoucherTab.tsx",
+    "frontend/src/pages/user/BusinessProfilesTab.tsx",
+    "frontend/src/pages/user/PurchaseOrderTab.tsx",
+    "frontend/src/pages/user/WorkOrderTab.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

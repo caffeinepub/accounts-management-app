@@ -1,0 +1,145 @@
+{
+  "kind": "build_request",
+  "title": "Business Profiles, Item Description Display, and Bill/Voucher File Viewer",
+  "projectName": "Accounts Manager",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-25",
+      "text": "Add a Business Profiles module to the backend. Each profile record must store: profile/business name, logo (Base64-encoded image), and address (text). Profiles are owned by the submitting user principal. Expose functions to: create a profile, update a profile, delete a profile, and list all profiles for the current user. A user may have multiple profiles.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Create multiple profile name or multiple business name with logo, address"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes createBusinessProfile(name, logoBase64, address) returning a generated profile ID",
+        "Backend exposes updateBusinessProfile(id, name, logoBase64, address) with ownership check",
+        "Backend exposes deleteBusinessProfile(id) with ownership check",
+        "Backend exposes listMyBusinessProfiles() returning all profiles for the caller",
+        "Profiles are stored in stable state and survive upgrades",
+        "Attempting to modify another user's profile returns an authorization error"
+      ]
+    },
+    {
+      "id": "REQ-26",
+      "text": "Build a Business Profiles management screen in the user area (accessible from the User Dashboard header or a new menu entry). Allow users to create, view, edit, and delete business profiles. Each profile entry shows the business name, logo image, and address. The create/edit form includes: Business Name (text), Logo (image upload encoded to Base64), and Address (textarea). Display a list of existing profiles as cards with the logo thumbnail, name, and address. Include Edit and Delete action buttons on each card.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Create multiple profile name or multiple business name with logo, address"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can navigate to a Business Profiles screen from the User Dashboard",
+        "Form includes Business Name, Logo upload (image file encoded to Base64), and Address fields",
+        "Existing profiles are listed as cards showing logo thumbnail, name, and address",
+        "Each card has Edit and Delete buttons that function correctly",
+        "Submitting the create form calls the backend and refreshes the list on success",
+        "Deleting a profile shows a confirmation prompt before calling the backend",
+        "Logo images render correctly from stored Base64 data"
+      ]
+    },
+    {
+      "id": "REQ-27",
+      "text": "In the Purchase Order tab's list of existing orders ('My Purchase Orders'), add the Item Description field to each list item so users can see the description for every submitted order. The description should be displayed below the other item fields in a visually distinct but compact style (e.g., smaller text or muted color), consistent with the existing card layout.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Add item description in My Purchase Order Menu"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each PO card in the user's list displays the Item Description value",
+        "The description is visually distinguishable from primary fields (e.g., smaller or muted text)",
+        "If item description is empty or absent, no empty label or placeholder is shown",
+        "Layout remains consistent with the existing card design and mobile-first approach"
+      ]
+    },
+    {
+      "id": "REQ-28",
+      "text": "In the Work Order tab's list of existing orders ('My Work Orders'), add the Item Description field to each list item so users can see the description for every submitted work order. Apply the same compact, visually distinct display style used in REQ-27 for Purchase Orders.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Add item description in Work Order Menu"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each WO card in the user's list displays the Item Description value",
+        "The description is visually distinguishable from primary fields",
+        "If item description is empty or absent, no empty label or placeholder is shown",
+        "Layout remains consistent with the existing card design"
+      ]
+    },
+    {
+      "id": "REQ-29",
+      "text": "In the Admin Bill & Vouchers list page (AdminBillVouchersPage), make the uploaded document visible and openable for each bill/voucher entry. For each record that has a stored Base64-encoded document, display a 'View Attachment' button or link. Clicking it should open the document in a new browser tab by constructing a data URL from the Base64 content (using the appropriate MIME type). If no document is attached, the button should be hidden or shown as disabled.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Attached Bill & voucher file visible and open in admin interface by admin"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each bill/voucher card in the admin list shows a 'View Attachment' button when a document is stored",
+        "Clicking 'View Attachment' opens the document in a new browser tab via a data URL",
+        "Common MIME types (PDF, PNG, JPG) are handled correctly based on file content or stored metadata",
+        "If no document is attached, the button is not shown or is clearly disabled",
+        "The admin can view the document before deciding to approve or reject"
+      ]
+    },
+    {
+      "id": "REQ-30",
+      "text": "In the user's Bill & Voucher tab ('My Bill & Vouchers' list), make each user's own uploaded document visible and openable. For each record that has a stored Base64-encoded document, display a 'View Attachment' button or link. Clicking it should open the document in a new browser tab by constructing a data URL from the Base64 content. If no document is attached, the button should be hidden or shown as disabled.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "also attached bill & voucher open from My Bill & Vouchers menu if requirement in future"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each bill/voucher card in the user's list shows a 'View Attachment' button when a document is stored",
+        "Clicking 'View Attachment' opens the document in a new browser tab via a data URL",
+        "Common MIME types (PDF, PNG, JPG) are handled correctly",
+        "If no document is attached, the button is not shown or is clearly disabled",
+        "Only the user's own documents are accessible in this view"
+      ]
+    }
+  ],
+  "constraints": [
+    "All new backend logic must remain in the single main actor file (backend/main.mo)",
+    "Do not modify any file listed in frontend.immutablePaths",
+    "Business profile logos and bill/voucher documents must be stored and served as Base64-encoded data; no external file storage is used",
+    "Document viewing must use data URLs constructed client-side from Base64 content; no new backend endpoints for file serving are needed"
+  ],
+  "nonGoals": [
+    "Selecting a business profile at PO/WO creation time (profile selection at order creation is not part of this request)",
+    "PDF generation or report export for any module",
+    "Editing or re-uploading documents on existing bill/voucher records",
+    "Any changes to the authentication or session system"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

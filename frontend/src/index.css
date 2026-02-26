@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Deep Teal Primary */
+    --primary: 0.45 0.12 195;
+    --primary-foreground: 0.98 0 0;
+
+    /* Backgrounds */
+    --background: 0.97 0.005 200;
+    --foreground: 0.15 0.02 220;
+
+    --card: 1 0 0;
+    --card-foreground: 0.15 0.02 220;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.15 0.02 220;
+
+    --secondary: 0.93 0.015 200;
+    --secondary-foreground: 0.3 0.05 200;
+
+    --muted: 0.93 0.01 200;
+    --muted-foreground: 0.5 0.03 200;
+
+    --accent: 0.9 0.04 195;
+    --accent-foreground: 0.25 0.08 195;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.88 0.02 200;
+    --input: 0.88 0.02 200;
+    --ring: 0.45 0.12 195;
+
+    /* Status Colors */
+    --status-pending: 0.72 0.15 75;
+    --status-pending-bg: 0.96 0.06 75;
+    --status-approved: 0.55 0.15 145;
+    --status-approved-bg: 0.94 0.06 145;
+    --status-rejected: 0.55 0.22 25;
+    --status-rejected-bg: 0.96 0.06 25;
+
+    /* Admin accent */
+    --admin-primary: 0.38 0.1 270;
+    --admin-primary-foreground: 0.98 0 0;
+
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+
+    --sidebar: 0.985 0 0;
+    --sidebar-foreground: 0.145 0 0;
+    --sidebar-primary: 0.205 0 0;
+    --sidebar-primary-foreground: 0.985 0 0;
+    --sidebar-accent: 0.97 0 0;
+    --sidebar-accent-foreground: 0.205 0 0;
+    --sidebar-border: 0.922 0 0;
+    --sidebar-ring: 0.708 0 0;
+  }
+
+  .dark {
+    --background: 0.12 0.02 220;
+    --foreground: 0.95 0.01 200;
+
+    --card: 0.18 0.025 215;
+    --card-foreground: 0.95 0.01 200;
+
+    --popover: 0.2 0.025 215;
+    --popover-foreground: 0.95 0.01 200;
+
+    --primary: 0.55 0.14 195;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.22 0.03 215;
+    --secondary-foreground: 0.85 0.02 200;
+
+    --muted: 0.22 0.03 215;
+    --muted-foreground: 0.6 0.03 200;
+
+    --accent: 0.25 0.06 195;
+    --accent-foreground: 0.85 0.04 195;
+
+    --destructive: 0.65 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 1 0 0 / 12%;
+    --input: 1 0 0 / 15%;
+    --ring: 0.55 0.14 195;
+
+    --status-pending: 0.78 0.15 75;
+    --status-pending-bg: 0.22 0.06 75;
+    --status-approved: 0.65 0.15 145;
+    --status-approved-bg: 0.18 0.06 145;
+    --status-rejected: 0.65 0.22 25;
+    --status-rejected-bg: 0.22 0.06 25;
+
+    --sidebar: 0.205 0 0;
+    --sidebar-foreground: 0.985 0 0;
+    --sidebar-primary: 0.488 0.243 264.376;
+    --sidebar-primary-foreground: 0.985 0 0;
+    --sidebar-accent: 0.269 0 0;
+    --sidebar-accent-foreground: 0.985 0 0;
+    --sidebar-border: 1 0 0 / 10%;
+    --sidebar-ring: 0.439 0 0;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .status-pending {
+    color: oklch(var(--status-pending));
+    background-color: oklch(var(--status-pending-bg));
+  }
+  .status-approved {
+    color: oklch(var(--status-approved));
+    background-color: oklch(var(--status-approved-bg));
+  }
+  .status-rejected {
+    color: oklch(var(--status-rejected));
+    background-color: oklch(var(--status-rejected-bg));
+  }
+  .mobile-container {
+    max-width: 430px;
+    margin: 0 auto;
+    min-height: 100dvh;
+    position: relative;
+  }
+  .tab-safe-bottom {
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+  }
+}
